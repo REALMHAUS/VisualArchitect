@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Architecture Mapper</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-wrap">
+      <h1>Visual Architecture Mapper</h1>
+      <p>Canvas-first architecture modeling with live Mermaid and JSON compilation.</p>
+    </div>
+    <div class="toolbar">
+      <button id="tool-select" class="tool active">Select</button>
+      <button id="tool-node" class="tool">Node (N)</button>
+      <button id="tool-connect" class="tool">Connect (C)</button>
+      <label class="toggle">
+        <input type="checkbox" id="snap-toggle" />
+        Snap to grid
+      </label>
+      <button id="undo-btn">Undo</button>
+      <button id="redo-btn">Redo</button>
+      <button id="delete-btn">Delete</button>
+      <button id="save-btn">Save Project</button>
+      <label class="load-btn">
+        Load Project
+        <input type="file" id="load-input" accept=".json,.archmap,.archmap.json" />
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="palette panel">
+      <h2>Node Types</h2>
+      <div class="type-list" id="type-list"></div>
+      <h3>Validation</h3>
+      <ul id="validation-list" class="validation-list"></ul>
+      <h3>Shortcuts</h3>
+      <ul class="shortcuts">
+        <li><code>N</code> node tool</li>
+        <li><code>C</code> connect tool</li>
+        <li><code>V</code> select tool</li>
+        <li><code>Space+Drag</code> pan</li>
+        <li><code>Del</code> delete</li>
+        <li><code>Ctrl/Cmd+Z</code> undo</li>
+        <li><code>Ctrl/Cmd+Shift+Z</code> redo</li>
+      </ul>
+    </aside>
+
+    <section class="canvas-wrap panel">
+      <div id="canvas-container">
+        <svg id="canvas" aria-label="Architecture canvas"></svg>
+      </div>
+    </section>
+
+    <aside class="inspector panel">
+      <h2>Inspector</h2>
+      <div id="inspector-empty">Select a node or edge.</div>
+      <form id="node-form" class="hidden">
+        <h3>Node</h3>
+        <label>Title<input id="node-title" type="text" /></label>
+        <label>Type
+          <select id="node-type"></select>
+        </label>
+        <label>Description<textarea id="node-description" rows="3"></textarea></label>
+        <label>Tags (comma separated)<input id="node-tags" type="text" /></label>
+
+        <fieldset>
+          <legend>Tech</legend>
+          <label>Language<input id="node-tech-language" type="text" /></label>
+          <label>Framework<input id="node-tech-framework" type="text" /></label>
+          <label>Runtime<input id="node-tech-runtime" type="text" /></label>
+          <label>Repo<input id="node-tech-repo" type="text" /></label>
+          <label>Owner<input id="node-tech-owner" type="text" /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Inputs (one per line: name|datatype|description)</legend>
+          <textarea id="node-inputs" rows="4"></textarea>
+        </fieldset>
+        <fieldset>
+          <legend>Outputs (one per line: name|datatype|description)</legend>
+          <textarea id="node-outputs" rows="4"></textarea>
+        </fieldset>
+      </form>
+
+      <form id="edge-form" class="hidden">
+        <h3>Edge</h3>
+        <label>Relation
+          <select id="edge-relation"></select>
+        </label>
+        <label>Label<input id="edge-label" type="text" /></label>
+        <label>Protocol
+          <select id="edge-protocol"></select>
+        </label>
+        <label>Payload<input id="edge-payload" type="text" /></label>
+      </form>
+    </aside>
+  </main>
+
+  <section class="outputs panel">
+    <div class="output-tabs">
+      <button class="tab active" data-tab="mermaid">Mermaid (.mmd)</button>
+      <button class="tab" data-tab="json">Architecture JSON</button>
+      <button class="tab" data-tab="llm">LLM Pack</button>
+      <div class="output-actions">
+        <button id="copy-output">Copy Current Tab</button>
+        <button id="copy-llm-pack">Copy for LLM</button>
+        <button id="export-mermaid">Export Mermaid</button>
+        <button id="export-json">Export JSON</button>
+        <button id="export-both">Export Both</button>
+      </div>
+    </div>
+    <pre id="output-mermaid" class="output-pane"></pre>
+    <pre id="output-json" class="output-pane hidden"></pre>
+    <pre id="output-llm" class="output-pane hidden"></pre>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
